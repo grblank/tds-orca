@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "tds-orca",
+  "owner": "grblank",
+  "plugins": [
+    {
+      "id": "grblank.tds",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/grblank/tds-orca.git",
+        "ref": "main",
+        "path": "orca-plugin"
+      },
+      "description": "AdvPL, TLPP e Protheus no ORCA, para pessoas e agentes de IA: editor cp1252, compilação com Ctrl+F9, pacotes, RPO e monitor, e um servidor MCP com permissão por ambiente. Não oficial, derivado do TDS-VSCode; requer o motor: npm i -g tds-orca.",
+      "categories": [
+        "languages"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "d0c4de04ac06c659c02a4405aeba73ea6fff8a77",
+          "contentHash": "13e7e6059312037667bcadf909960c0a3bd0714cd709722b3df08cad714a65d5",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.276",
+          "name": "TDS: AdvPL, TLPP e Protheus",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "TDS Protheus"
+            },
+            {
+              "kind": "commands",
+              "name": "TDS: Compilar o fonte atual (último salvo)"
+            },
+            {
+              "kind": "commands",
+              "name": "TDS: Compilar os fontes alterados (git)"
+            },
+            {
+              "kind": "commands",
+              "name": "TDS: Status da conexão"
+            },
+            {
+              "kind": "commands",
+              "name": "TDS: Ligar/desligar compilar ao salvar"
+            },
+            {
+              "kind": "commands",
+              "name": "TDS: Desconectar do servidor"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.changed"
+            },
+            {
+              "kind": "hooks",
+              "name": "editor.save.before"
+            },
+            {
+              "kind": "hooks",
+              "name": "agent.launch.before"
+            },
+            {
+              "kind": "hooks",
+              "name": "agent.tool.before"
+            },
+            {
+              "kind": "keybindings",
+              "name": "Mod+F9",
+              "detail": "tds.compileCurrent"
+            },
+            {
+              "kind": "keybindings",
+              "name": "Mod+F10",
+              "detail": "tds.compileChanged"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "AdvPL / TLPP",
+              "detail": ".prw, .prx, .prg, .ppx, .ppp, .tlpp, .ch, .th, .apw, .ahu, .apl"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "4GL (Logix)",
+              "detail": ".4gl, .per"
+            },
+            {
+              "kind": "customEditors",
+              "name": "TDS (cp1252)",
+              "detail": ".prw, .prx, .prg, .ppx, .ppp, .tlpp, .ch, .th, .apw, .aph, .ahu, .apl"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "TDS: desconectado"
+            },
+            {
+              "kind": "mcpServers",
+              "name": "tds",
+              "detail": "tdso mcp"
+            }
+          ],
+          "capabilities": [
+            "storage:own",
+            "settings:own",
+            "notifications:show",
+            "workspace:read",
+            "workspace:write"
+          ],
+          "fileTypes": [
+            "prw",
+            "prx",
+            "prg",
+            "ppx",
+            "ppp",
+            "tlpp",
+            "ch",
+            "th",
+            "apw",
+            "ahu",
+            "apl",
+            "4gl",
+            "per",
+            "aph"
+          ],
+          "editorFileTypes": [
+            "prw",
+            "prx",
+            "prg",
+            "ppx",
+            "ppp",
+            "tlpp",
+            "ch",
+            "th",
+            "apw",
+            "aph",
+            "ahu",
+            "apl"
+          ],
+          "images": {
+            "icon": {
+              "path": "orca-plugin/images/icon.png",
+              "alt": "TDS: AdvPL, TLPP e Protheus",
+              "sha256": "30c23958250e0f1ebf3a6611f44615a0c4209f9e937572d3111871c0771a588e",
+              "width": 192,
+              "height": 192
+            },
+            "cover": {
+              "path": "orca-plugin/images/cover.webp",
+              "alt": "TDS para ORCA: AdvPL, TLPP e 4GL, com um fonte .prw aberto no editor.",
+              "sha256": "ee03bae9ecc7f299ce4cc1c7ffd0f5d41e4ce4523f996956b1fc192f4164aa51",
+              "width": 1600,
+              "height": 900
+            },
+            "screenshots": [
+              {
+                "path": "orca-plugin/images/shot-editor.webp",
+                "alt": "Editor TDS (cp1252) com os erros da compilação na linha e o painel TDS Protheus na aba Fontes.",
+                "sha256": "0bd7a1cd3ad50200d1629f78a08819cf97eee769ba1f26a198b8204d7d81d0b0",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "orca-plugin/images/shot-admin.webp",
+                "alt": "Painel TDS Protheus nas abas Servidores, RPO e Monitor.",
+                "sha256": "730fe0c92e01c95849074aa5f3df1dfdca7c32d2f4604f80305c0aacd38493f2",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "orca-plugin/images/shot-agents-light.webp",
+                "alt": "Editor TDS em tema claro e a aba Agentes, com o nível de acesso de agentes por ambiente.",
+                "sha256": "663ee1c2e9efe2c572a97d2d2758663131437558ed63b8a0743baf4772850300",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

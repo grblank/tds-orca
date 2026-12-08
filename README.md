@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="orca-plugin/images/cover.webp" alt="TDS para ORCA: AdvPL, TLPP e 4GL, com um fonte .prw aberto no editor" width="100%">
+  <img src="orca-plugin/images/cover-2.webp" alt="TDS para ORCA: desenvolvimento e administração de ambientes Protheus em AdvPL, TLPP e 4GL" width="100%">
 </p>
 
 <h1 align="center">tds-orca</h1>
@@ -60,7 +60,7 @@ O ORCA imprime o comando com `--approve <código>`. Rode-o depois de conferir a 
 
 ```bash
 orca plugin update grblank.tds     # o ORCA também atualiza sozinho (a cada 6 h, se "Update plugins automatically" estiver ligado)
-npm i -g tds-orca@latest           # o motor anda junto com o plugin: mesma versão
+npm i -g tds-orca@latest           # o motor se atualiza à parte
 orca plugin uninstall grblank.tds
 ```
 

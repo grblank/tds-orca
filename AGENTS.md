@@ -31,7 +31,8 @@
   `web/vendor/codemirror.js` é gerado por `scripts/vendor-codemirror.mjs`; não edite à mão.
 - Fontes AdvPL/TLPP de exemplo ou teste são cp1252 (Windows-1252), nunca UTF-8. Para gravar um, use bytes
   explícitos ou `encode('cp1252')`; com as ferramentas de arquivo de agentes o plugin recusa (use `tds_source_*`).
-- Versão e publicação: `npm run release -- version x.y.z` muda plugin, motor e lockfile juntos; o resto está em
+- Versão e publicação: `npm run release -- version x.y.z` muda plugin, motor e lockfile juntos (`--plugin-only` quando o motor não mudou); o resto está em
   `docs/PUBLICAR.md`. Publicar (tag, push, `npm publish`, tópico no GitHub) é público e usa a conta da pessoa: só
   quando ela pedir. `orca-plugin/LICENSE` e `orca-plugin/NOTICE` são cópias dos da raiz; mude os dois.
   Imagens do manifesto em `orca-plugin/images/`, feitas das prévias com dados fictícios, nunca de telas reais.
+  Imagem trocada ganha nome novo e a antiga fica (o catálogo confere o hash das versões já publicadas).

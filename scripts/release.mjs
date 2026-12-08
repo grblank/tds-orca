@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Publicação do tds-orca. Não faz commit, tag, push nem npm publish: imprime o que rodar.
 //
-//   node scripts/release.mjs version 0.2.0   versão nova no plugin e no motor (os dois andam juntos)
+//   node scripts/release.mjs version 0.2.0   versão nova no plugin e no motor
+//   node scripts/release.mjs version 0.1.1 --plugin-only   só o plugin (capa, textos, painel): o motor fica
 //   node scripts/release.mjs catalog         acrescenta a versão do HEAD ao orca-catalog.json (depois do commit)
 //   node scripts/release.mjs check           o que falta para publicar
 //
@@ -38,18 +39,21 @@ function origin() {
   return { owner: m[1], repo: m[2], https: `https://github.com/${m[1]}/${m[2]}.git` }
 }
 
-function setVersion(version) {
-  if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version ?? '')) fail('use: node scripts/release.mjs version 1.2.3')
+function setVersion(version, pluginOnly) {
+  if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version ?? '')) fail('use: node scripts/release.mjs version 1.2.3 [--plugin-only]')
   const manifest = readJson(MANIFEST)
-  const engine = readJson(ENGINE)
   const before = manifest.version
   manifest.version = version
-  engine.version = version
   writeJson(MANIFEST, manifest)
-  writeJson(ENGINE, engine)
-  // package-lock.json guarda a versão do workspace; o npm acerta sem baixar nada.
-  run('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { stdio: 'pipe' })
-  console.log(`versão ${before} → ${version} em orca-plugin/orca-plugin.json, engine/package.json e package-lock.json
+  if (!pluginOnly) {
+    const engine = readJson(ENGINE)
+    engine.version = version
+    writeJson(ENGINE, engine)
+    // package-lock.json guarda a versão do workspace; o npm acerta sem baixar nada.
+    run('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { stdio: 'pipe' })
+  }
+  const where = pluginOnly ? 'orca-plugin/orca-plugin.json (o motor fica como está)' : 'orca-plugin/orca-plugin.json, engine/package.json e package-lock.json'
+  console.log(`versão ${before} → ${version} em ${where}
 
 Agora:
   npm test && npm run test:plugin && npm run test:panel
@@ -125,7 +129,7 @@ function check() {
   const problems = []
   const manifest = readJson(MANIFEST)
   const engine = readJson(ENGINE)
-  if (manifest.version !== engine.version) problems.push(`versões diferentes: plugin ${manifest.version}, motor ${engine.version}`)
+  if (manifest.version !== engine.version) console.log(`aviso: plugin ${manifest.version}, motor ${engine.version} (ok se o motor não mudou)`)
   origin() // sem origin no GitHub, para aqui com a instrução
   for (const f of ['LICENSE', 'NOTICE']) {
     if (!existsSync(at(`${PLUGIN_DIR}/${f}`)) || readFileSync(at(f), 'utf8') !== readFileSync(at(`${PLUGIN_DIR}/${f}`), 'utf8')) {
@@ -146,7 +150,7 @@ function check() {
 }
 
 const [cmd, arg] = process.argv.slice(2)
-if (cmd === 'version') setVersion(arg)
+if (cmd === 'version') setVersion(arg, process.argv.includes('--plugin-only'))
 else if (cmd === 'catalog') addToCatalog()
 else if (cmd === 'check') check()
 else fail('use: node scripts/release.mjs version <x.y.z> | catalog | check')

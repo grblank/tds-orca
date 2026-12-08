@@ -1,6 +1,6 @@
 # Publicar e manter
 
-O tds-orca sai em duas partes, sempre com a mesma versão:
+O tds-orca sai em duas partes. Sobem juntas quando o motor muda; quando só o plugin muda, só ele ganha versão:
 
 | Parte | Onde | Quem instala faz |
 | --- | --- | --- |
@@ -31,6 +31,8 @@ script `scripts/release.mjs`.
 ```bash
 # 1. versão nova no plugin, no motor e no package-lock (semver: correção 0.1.1, novidade 0.2.0, quebra 1.0.0)
 npm run release -- version 0.2.0
+#    só o plugin mudou (capa, textos, painel, editor)? o motor fica e o passo 6 não é preciso:
+#    npm run release -- version 0.1.1 --plugin-only
 
 # 2. testes e validação
 npm test && npm run test:plugin && npm run test:panel
@@ -81,6 +83,11 @@ Ficam em `orca-plugin/images/` e são declaradas no manifesto:
 | `icon` | `icon.png` | quadrado, PNG ou WEBP, de 128×128 para cima, até 256 KB |
 | `cover` | `cover.webp` | 16:10 recomendado (1600×1000), de 800×500 para cima, até 1 MB |
 | `screenshots` | `shot-*.webp` | até 6, de 1280×800 para cima, até 1,5 MB cada; `theme` mostra só no tema claro ou escuro |
+
+**Imagem nova vai com nome novo** (`cover-3.webp`, `shot-editor-2.webp`) e a antiga fica no repositório: o catálogo
+confere o hash das imagens de cada versão já publicada contra os arquivos atuais, e trocar o arquivo no mesmo caminho
+invalida as versões antigas (`sha256 does not match`). Depois que nenhuma versão listada usar a imagem antiga, ela pode
+sair.
 
 Os screenshots saem das prévias com dados fictícios (`dev/preview.html` e `dev/editor-preview.html`) num Chrome
 headless. Nunca use telas com servidores, usuários ou endereços reais.

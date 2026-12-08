@@ -1,0 +1,23 @@
+tds-orca
+Licenciado sob a Apache License 2.0 (veja LICENSE).
+
+Este projeto deriva do TDS-VSCode (https://github.com/totvs/tds-vscode),
+Copyright TOTVS S.A., licenciado sob a Apache License 2.0. Partes derivadas:
+  - orca-plugin/syntaxes/*.tmLanguage.json e *.language-configuration.json
+    (de syntaxes/ e *-language-configuration.json do TDS-VSCode; pares de
+    fechamento convertidos para o formato do ORCA)
+  - engine/src/protocol.ts (contrato portado de src/protocolMessages.ts)
+
+O painel (orca-plugin/web) inclui htm 3.1.1 (Apache-2.0, Copyright 2018 Google
+Inc.) com Preact 10 embutido (MIT, Copyright Jason Miller) e ícones derivados do
+Lucide (ISC, Lucide Contributors; partes de Feather, MIT, Cole Bemis). Textos das
+licenças em orca-plugin/web/vendor/LICENSES.md.
+
+O editor cp1252 (orca-plugin/web/editor) inclui CodeMirror 6 (MIT, Copyright
+Marijn Haverbeke e outros), empacotado em orca-plugin/web/vendor/codemirror.js.
+
+Em tempo de execução usa o TOTVS Language Server (pacote npm @totvs/tds-ls,
+binário advpls), Copyright TOTVS S.A., licenciado sob a Apache License 2.0.
+
+TOTVS, Protheus, AdvPL e TLPP são marcas da TOTVS S.A. Este projeto não é
+oficial nem endossado pela TOTVS.

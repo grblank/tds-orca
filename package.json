@@ -1,0 +1,17 @@
+{
+  "name": "tds-orca-monorepo",
+  "private": true,
+  "workspaces": [
+    "engine"
+  ],
+  "scripts": {
+    "build": "npm run build -w engine",
+    "test": "npm test -w engine",
+    "validate:plugin": "orca plugin validate ./orca-plugin --json",
+    "dev:install": "npm run build && node scripts/dev-install.mjs",
+    "dev:uninstall": "node scripts/dev-install.mjs --remove",
+    "test:plugin": "orca plugin test ./orca-plugin",
+    "test:panel": "node scripts/panel-smoke.mjs",
+    "release": "node scripts/release.mjs"
+  }
+}

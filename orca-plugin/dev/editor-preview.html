@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Pré-visualização do editor TDS (cp1252) fora do ORCA, com um fonte cp1252 de dev/fixtures (dev/mock-editor.js).
+  Sirva a pasta orca-plugin (ex.: python3 -m http.server -d orca-plugin 8765) e abra
+  http://127.0.0.1:8765/dev/editor-preview.html?theme=dark
+  Parâmetros: file, utf8=1, found=0|2, conflict=1, theme=light, connected=0, readonly=1 e do=<passos>: texto de
+  botão, @line:N, @type:texto, @save (o Ctrl+S do ORCA).
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TDS (cp1252) (pré-visualização)</title>
+    <style>
+      html.dark {
+        --orca-background: #18181b; --orca-foreground: #e4e4e7; --orca-card: #1f1f23; --orca-popover: #232328;
+        --orca-muted: #27272a; --orca-muted-foreground: #a1a1aa; --orca-accent: #2a2a30; --orca-border: #2e2e34;
+        --orca-input: #3a3a42; --orca-primary: #fafafa; --orca-primary-foreground: #18181b; --orca-secondary: #27272a;
+      }
+      html.light {
+        --orca-background: #ffffff; --orca-foreground: #18181b; --orca-card: #fafafa; --orca-popover: #ffffff;
+        --orca-muted: #f4f4f5; --orca-muted-foreground: #71717a; --orca-accent: #f1f1f3; --orca-border: #e4e4e7;
+        --orca-input: #d9d9de; --orca-primary: #18181b; --orca-primary-foreground: #fafafa; --orca-destructive: #dc2626;
+      }
+    </style>
+    <script>
+      const note = (m) => {
+        let el = document.getElementById('dev-errors')
+        if (!el) el = Object.assign(document.documentElement.appendChild(document.createElement('pre')), { id: 'dev-errors' })
+        el.textContent += m + '\n'
+      }
+      addEventListener('error', (e) => note('error: ' + e.message))
+      addEventListener('unhandledrejection', (e) => note('rejection: ' + (e.reason?.message ?? e.reason)))
+      const consoleError = console.error
+      console.error = (...a) => (note('console: ' + a.join(' ')), consoleError(...a))
+    </script>
+    <script src="./mock-editor.js"></script>
+    <link rel="stylesheet" href="../web/editor/editor.css" />
+  </head>
+  <body>
+    <div id="editor-root"></div>
+    <script type="module" src="../web/editor/main.js"></script>
+    <script>
+      // do=texto do botão>@line:N (cursor no fim da linha N)>@type:texto (digita no editor)>@save (Ctrl+S do ORCA)
+      const steps = (new URLSearchParams(location.search).get('do') || '').split('>').filter(Boolean)
+      let i = 0
+      const next = () => {
+        if (i >= steps.length) return
+        const s = steps[i++]
+        const content = document.querySelector('.cm-content')
+        if (s.startsWith('@line:')) {
+          const line = document.querySelectorAll('.cm-line')[Number(s.slice(6)) - 1]
+          if (line) {
+            content.focus()
+            const r = document.createRange()
+            r.selectNodeContents(line)
+            r.collapse(false)
+            const sel = getSelection()
+            sel.removeAllRanges()
+            sel.addRange(r)
+          }
+        } else if (s.startsWith('@type:')) {
+          content.focus()
+          document.execCommand('insertText', false, s.slice(6))
+        } else if (s === '@save') {
+          window.__flush()
+        } else [...document.querySelectorAll('button')].find((b) => b.textContent.includes(s))?.click()
+        setTimeout(next, 500)
+      }
+      setTimeout(next, 900)
+    </script>
+  </body>
+</html>

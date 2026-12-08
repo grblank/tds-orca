@@ -1,0 +1,223 @@
+{
+  "manifestVersion": 2,
+  "id": "tds",
+  "name": "TDS: AdvPL, TLPP e Protheus",
+  "version": "0.1.0",
+  "description": "AdvPL, TLPP e Protheus no ORCA, para pessoas e agentes de IA: editor cp1252, compilação com Ctrl+F9, pacotes, RPO e monitor, e um servidor MCP com permissão por ambiente. Não oficial, derivado do TDS-VSCode; requer o motor: npm i -g tds-orca.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/grblank/tds-orca",
+  "homepage": "https://github.com/grblank/tds-orca#readme",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "Guilherme Blank"
+  },
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "TDS para ORCA: AdvPL, TLPP e 4GL, com um fonte .prw aberto no editor."
+  },
+  "screenshots": [
+    {
+      "path": "images/shot-editor.webp",
+      "alt": "Editor TDS (cp1252) com os erros da compilação na linha e o painel TDS Protheus na aba Fontes.",
+      "caption": "Editor cp1252, Ctrl+F9 e os erros na própria linha",
+      "theme": "dark"
+    },
+    {
+      "path": "images/shot-admin.webp",
+      "alt": "Painel TDS Protheus nas abas Servidores, RPO e Monitor.",
+      "caption": "Servidores, RPO e monitor de usuários",
+      "theme": "dark"
+    },
+    {
+      "path": "images/shot-agents-light.webp",
+      "alt": "Editor TDS em tema claro e a aba Agentes, com o nível de acesso de agentes por ambiente.",
+      "caption": "O que agentes de IA podem fazer em cada ambiente",
+      "theme": "light"
+    }
+  ],
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "advpl",
+        "title": "AdvPL / TLPP",
+        "scopeName": "source.advpl",
+        "path": "syntaxes/advpl.tmLanguage.json",
+        "configuration": "syntaxes/advpl.language-configuration.json",
+        "extensions": [
+          ".prw",
+          ".prx",
+          ".prg",
+          ".ppx",
+          ".ppp",
+          ".tlpp",
+          ".ch",
+          ".th",
+          ".apw",
+          ".ahu",
+          ".apl"
+        ]
+      },
+      {
+        "id": "4gl",
+        "title": "4GL (Logix)",
+        "scopeName": "source.4gl",
+        "path": "syntaxes/4gl.tmLanguage.json",
+        "configuration": "syntaxes/4gl.language-configuration.json",
+        "extensions": [
+          ".4gl",
+          ".per"
+        ]
+      }
+    ],
+    "panels": [
+      {
+        "id": "tds",
+        "title": "TDS Protheus",
+        "icon": "database",
+        "entry": "web/index.html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "cp1252",
+        "title": "TDS (cp1252)",
+        "extensions": [
+          ".prw",
+          ".prx",
+          ".prg",
+          ".ppx",
+          ".ppp",
+          ".tlpp",
+          ".ch",
+          ".th",
+          ".apw",
+          ".aph",
+          ".ahu",
+          ".apl"
+        ],
+        "entry": "web/editor.html",
+        "priority": "default",
+        "contentKind": "text"
+      }
+    ],
+    "commands": [
+      {
+        "id": "tds.compileCurrent",
+        "title": "TDS: Compilar o fonte atual (último salvo)"
+      },
+      {
+        "id": "tds.compileChanged",
+        "title": "TDS: Compilar os fontes alterados (git)"
+      },
+      {
+        "id": "tds.status",
+        "title": "TDS: Status da conexão"
+      },
+      {
+        "id": "tds.toggleCompileOnSave",
+        "title": "TDS: Ligar/desligar compilar ao salvar"
+      },
+      {
+        "id": "tds.disconnect",
+        "title": "TDS: Desconectar do servidor"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tds.compileCurrent",
+        "key": "Mod+F9"
+      },
+      {
+        "command": "tds.compileChanged",
+        "key": "Mod+F10"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "tds-session",
+        "text": "TDS: desconectado",
+        "icon": "database",
+        "tooltip": "TDS Protheus",
+        "command": "tds.status"
+      }
+    ],
+    "settings": [
+      {
+        "key": "enginePath",
+        "title": "Executável tdso",
+        "description": "Comando do motor tds-orca (npm i -g tds-orca). Caminho absoluto se não estiver no PATH.",
+        "type": "string",
+        "default": "tdso"
+      },
+      {
+        "key": "compileOnSave",
+        "title": "Compilar ao salvar",
+        "description": "Compila o fonte AdvPL/TLPP ao salvar, em ambientes de homologação e desenvolvimento. Em produção (ou sem tipo) só compila com F9.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "guardEncoding",
+        "title": "Proteger o cp1252 dos fontes",
+        "description": "Não deixa o editor de texto do ORCA (Source), que grava em UTF-8, salvar .prw/.tlpp/.ch com acentos: eles se perderiam. Edite no editor TDS (cp1252), que abre esses arquivos por padrão.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "markAgents",
+        "title": "Identificar agentes",
+        "description": "Marca os agentes que o ORCA lança (TDSO_CALLER=agent) para que a política de acesso por ambiente valha para eles também no terminal.",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "hooks": [
+      {
+        "event": "editor.save.before"
+      },
+      {
+        "event": "agent.launch.before"
+      },
+      {
+        "event": "agent.tool.before"
+      }
+    ],
+    "mcpServers": [
+      {
+        "name": "tds",
+        "command": "tdso",
+        "args": [
+          "mcp"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}

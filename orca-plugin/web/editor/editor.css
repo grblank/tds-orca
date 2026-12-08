@@ -1,0 +1,317 @@
+/* Editor TDS (cp1252). Cores do tema do ORCA (--orca-*); a fonte vem de editor.readTypography (--ed-*). */
+:root {
+  --ed-font: var(--orca-font-mono, ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace);
+  --ed-size: 13px;
+  --ed-line: 1.55;
+  --ed-weight: normal;
+  --ed-ligatures: none;
+  --bg: var(--orca-background, #18181b);
+  --fg: var(--orca-foreground, #e4e4e7);
+  --muted: var(--orca-muted-foreground, #a1a1aa);
+  --border: var(--orca-border, #2e2e34);
+  --accent: var(--orca-accent, #2a2a30);
+  --card: var(--orca-card, #1f1f23);
+  --danger: var(--orca-destructive, #ef4444);
+  --ok: #22c55e;
+  --warn: #eab308;
+  --info: #3b82f6;
+  --sel: color-mix(in srgb, var(--info) 30%, transparent);
+
+  /* Realce (tom do VS Code escuro) */
+  --tk-keyword: #569cd6;
+  --tk-atom: #569cd6;
+  --tk-string: #ce9178;
+  --tk-comment: #6a9955;
+  --tk-number: #b5cea8;
+  --tk-meta: #c586c0;
+  --tk-type: #4ec9b0;
+  --tk-builtin: #4ec9b0;
+  --tk-function: #dcdcaa;
+  --tk-variable: #9cdcfe;
+  --tk-operator: var(--fg);
+}
+html.light {
+  --ok: #15803d;
+  --warn: #a16207;
+  --info: #2563eb;
+  --tk-keyword: #0000ff;
+  --tk-atom: #0000ff;
+  --tk-string: #a31515;
+  --tk-comment: #008000;
+  --tk-number: #098658;
+  --tk-meta: #af00db;
+  --tk-type: #267f99;
+  --tk-builtin: #267f99;
+  --tk-function: #795e26;
+  --tk-variable: #001080;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--orca-font-sans, system-ui, sans-serif);
+  font-size: 12px;
+  overflow: hidden;
+}
+#editor-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.host {
+  flex: 1;
+  min-height: 0;
+}
+.host .cm-editor {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+.host .cm-editor.cm-focused {
+  outline: none;
+}
+.host .cm-scroller {
+  font-family: var(--ed-font);
+  font-size: var(--ed-size);
+  line-height: var(--ed-line);
+  font-weight: var(--ed-weight);
+  font-variant-ligatures: var(--ed-ligatures);
+}
+.host .cm-content {
+  caret-color: var(--fg);
+}
+.host .cm-cursor {
+  border-left-color: var(--fg);
+}
+.host .cm-gutters {
+  background: var(--bg);
+  color: var(--muted);
+  border-right: 1px solid var(--border);
+}
+.host .cm-activeLineGutter {
+  background: var(--accent);
+  color: var(--fg);
+}
+.host .cm-activeLine {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.host .cm-selectionBackground,
+.host .cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: var(--sel) !important;
+}
+.host .cm-selectionMatch {
+  background: color-mix(in srgb, var(--info) 16%, transparent);
+}
+.host .cm-matchingBracket {
+  outline: 1px solid color-mix(in srgb, var(--muted) 70%, transparent);
+  background: transparent;
+}
+.host .cm-searchMatch {
+  background: color-mix(in srgb, var(--warn) 28%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--warn) 60%, transparent);
+}
+.host .cm-searchMatch-selected {
+  background: color-mix(in srgb, var(--warn) 50%, transparent);
+}
+.host .cm-specialChar {
+  color: var(--danger);
+}
+
+/* Painel de busca (Ctrl+F) com a cara do ORCA */
+.host .cm-panels {
+  background: var(--card);
+  color: var(--fg);
+  border-color: var(--border);
+}
+.host .cm-panels.cm-panels-top {
+  border-bottom: 1px solid var(--border);
+}
+.host .cm-panel.cm-search {
+  padding: 6px 8px;
+  font-family: var(--orca-font-sans, system-ui, sans-serif);
+  font-size: 12px;
+}
+.host .cm-panel.cm-search input,
+.host .cm-panel.cm-search button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--orca-input, var(--border));
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+.host .cm-panel.cm-search button:hover {
+  background: var(--accent);
+}
+.host .cm-panel.cm-search [name='close'] {
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--muted);
+}
+.host .cm-panel.cm-search label {
+  color: var(--muted);
+}
+
+/* Realce */
+.tk-keyword { color: var(--tk-keyword); }
+.tk-atom { color: var(--tk-atom); }
+.tk-string { color: var(--tk-string); }
+.tk-comment { color: var(--tk-comment); font-style: italic; }
+.tk-number { color: var(--tk-number); }
+.tk-meta { color: var(--tk-meta); }
+.tk-type { color: var(--tk-type); }
+.tk-builtin { color: var(--tk-builtin); }
+.tk-function { color: var(--tk-function); }
+.tk-variable { color: var(--tk-variable); }
+.tk-operator { color: var(--tk-operator); }
+
+/* Caractere que o cp1252 não tem */
+.cm-not-cp1252 {
+  background: color-mix(in srgb, var(--danger) 22%, transparent);
+  outline: 1px dashed var(--danger);
+  border-radius: 2px;
+}
+
+/* Erros da compilação na linha */
+.cm-diag-error {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+.cm-diag-warning {
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+.cm-lens {
+  margin-left: 2.5em;
+  font-family: var(--orca-font-sans, system-ui, sans-serif);
+  font-size: 0.9em;
+  font-style: normal;
+  opacity: 0.95;
+  white-space: pre;
+}
+.cm-lens.error { color: var(--danger); }
+.cm-lens.warning { color: var(--warn); }
+.cm-lens::before {
+  content: '● ';
+}
+
+/* Aviso de UTF-8 */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--warn) 14%, var(--bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border));
+  line-height: 1.4;
+}
+.banner[hidden] {
+  display: none;
+}
+.banner .msg {
+  flex: 1 1 260px;
+}
+.btn {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--orca-input, var(--border));
+  border-radius: 6px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--accent);
+}
+.btn.primary {
+  background: var(--orca-primary, #fafafa);
+  color: var(--orca-primary-foreground, #18181b);
+  border-color: transparent;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Barra de status */
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 8px;
+  height: 24px;
+  flex: none;
+  padding: 0 6px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.statusbar .side {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.statusbar .item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.statusbar button.item {
+  cursor: pointer;
+}
+.statusbar button.item:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--fg);
+}
+.statusbar button.item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.statusbar .ok { color: var(--ok); }
+.statusbar .warn { color: var(--warn); }
+.statusbar .danger { color: var(--danger); }
+.statusbar .accent { color: var(--info); }
+.statusbar .btn-compile {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* Avisos */
+.toasts {
+  position: absolute;
+  right: 12px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 10;
+}
+.toast {
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--orca-popover, var(--card));
+  color: var(--orca-popover-foreground, var(--fg));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--info);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  line-height: 1.4;
+}
+.toast.ok { border-left-color: var(--ok); }
+.toast.warn { border-left-color: var(--warn); }
+.toast.danger { border-left-color: var(--danger); }

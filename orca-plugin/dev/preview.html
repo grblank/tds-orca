@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  Pré-visualização do painel fora do ORCA, com dados fictícios (dev/mock-orca.js).
+  Sirva a pasta orca-plugin (ex.: python3 -m http.server -d orca-plugin 8765) e abra
+  http://127.0.0.1:8765/dev/preview.html?tab=servers&theme=dark
+  Parâmetros: tab, theme=light, connected=0, empty=1, offline=1, do=<passos> (ver abaixo).
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TDS Protheus (pré-visualização)</title>
+    <style>
+      /* Tokens parecidos com os do ORCA, para ver os dois temas. */
+      html.dark {
+        --orca-background: #18181b; --orca-foreground: #e4e4e7; --orca-card: #1f1f23; --orca-popover: #232328;
+        --orca-muted: #27272a; --orca-muted-foreground: #a1a1aa; --orca-accent: #2a2a30; --orca-border: #2e2e34;
+        --orca-input: #3a3a42; --orca-primary: #fafafa; --orca-primary-foreground: #18181b; --orca-secondary: #27272a;
+      }
+      html.light {
+        --orca-background: #ffffff; --orca-foreground: #18181b; --orca-card: #fafafa; --orca-card-foreground: #18181b;
+        --orca-popover: #ffffff; --orca-popover-foreground: #18181b; --orca-muted: #f4f4f5; --orca-muted-foreground: #71717a;
+        --orca-accent: #f1f1f3; --orca-accent-foreground: #18181b; --orca-border: #e4e4e7; --orca-input: #d9d9de;
+        --orca-primary: #18181b; --orca-primary-foreground: #fafafa; --orca-secondary: #f4f4f5;
+        --orca-secondary-foreground: #18181b; --orca-destructive: #dc2626;
+      }
+    </style>
+    <link rel="stylesheet" href="../web/styles.css" />
+    <script>
+      // Erros de JavaScript ficam no próprio DOM (#dev-errors): é o que scripts/panel-smoke.mjs confere.
+      const note = (m) => {
+        let el = document.getElementById('dev-errors')
+        if (!el) el = Object.assign(document.documentElement.appendChild(document.createElement('pre')), { id: 'dev-errors' })
+        el.textContent += m + '\n'
+      }
+      addEventListener('error', (e) => note('error: ' + e.message))
+      addEventListener('unhandledrejection', (e) => note('rejection: ' + (e.reason?.message ?? e.reason)))
+      const consoleError = console.error
+      console.error = (...a) => (note('console: ' + a.join(' ')), consoleError(...a))
+    </script>
+    <script src="./mock-orca.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="../web/app.js"></script>
+    <script>
+      // do=texto do botão>texto de outro botão>@ctx:rótulo da linha (botão direito)>@dbl:rótulo>@type:texto
+      const steps = (new URLSearchParams(location.search).get('do') || '').split('>').filter(Boolean)
+      const find = (text) =>
+        [...document.querySelectorAll('button, .trow, .mi, .list-row, .section-h, a, label, tbody tr')].find((el) => el.textContent.trim().includes(text))
+      let i = 0
+      const next = () => {
+        if (i >= steps.length) return
+        const s = steps[i++]
+        if (s.startsWith('@ctx:')) {
+          const el = find(s.slice(5))
+          const r = el?.getBoundingClientRect()
+          el?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: (r?.left ?? 0) + 60, clientY: (r?.bottom ?? 0) - 4 }))
+        } else if (s.startsWith('@dbl:')) find(s.slice(5))?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))
+        else if (s.startsWith('@type:')) {
+          const el = document.activeElement
+          if (el) {
+            el.value = s.slice(6)
+            el.dispatchEvent(new Event('input', { bubbles: true }))
+          }
+        } else find(s)?.click()
+        setTimeout(next, 500)
+      }
+      setTimeout(next, 700)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "name": "tds-orca",
+  "version": "0.1.0",
+  "description": "Motor do tds-orca: TDS (AdvPL/TLPP/Protheus) para o ORCA IDE e para agentes de IA. Daemon, CLI tdso e servidor MCP sobre o advpls da TOTVS. Não oficial.",
+  "keywords": [
+    "advpl",
+    "tlpp",
+    "protheus",
+    "totvs",
+    "tds",
+    "orca",
+    "mcp",
+    "ai-agents",
+    "cp1252"
+  ],
+  "license": "Apache-2.0",
+  "author": "Guilherme Blank",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grblank/tds-orca.git",
+    "directory": "engine"
+  },
+  "homepage": "https://github.com/grblank/tds-orca#readme",
+  "bugs": {
+    "url": "https://github.com/grblank/tds-orca/issues"
+  },
+  "bin": {
+    "tdso": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/test",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p . && node -e \"process.platform!=='win32'&&require('fs').chmodSync('dist/cli.js',0o755)\"",
+    "test": "npm run build && node --test 'dist/test/*.test.js'",
+    "prepack": "npm run build && node -e \"for (const f of ['LICENSE', 'NOTICE']) require('fs').copyFileSync('../' + f, f)\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@totvs/tds-ls": "^2.2.8",
+    "vscode-jsonrpc": "^8.2.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

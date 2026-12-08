@@ -1,9 +1,9 @@
 {
   "manifestVersion": 2,
   "id": "tds",
-  "name": "TDS: AdvPL, TLPP e Protheus",
-  "version": "0.1.1",
-  "description": "AdvPL, TLPP e Protheus no ORCA, para pessoas e agentes de IA: editor cp1252, compilação com Ctrl+F9, pacotes, RPO e monitor, e um servidor MCP com permissão por ambiente. Não oficial, derivado do TDS-VSCode; requer o motor: npm i -g tds-orca.",
+  "name": "TDS: AdvPL, TLPP e TOTVS Protheus",
+  "version": "0.1.2",
+  "description": "TOTVS Protheus no ORCA, para pessoas e agentes de IA: AdvPL, TLPP e 4GL com editor cp1252, compilação com Ctrl+F9, pacotes, RPO, monitor e servidor MCP com permissão por ambiente. Não oficial, derivado do TDS-VSCode (TOTVS Developer Studio); requer o motor: npm i -g tds-orca.",
   "license": "Apache-2.0",
   "repository": "https://github.com/grblank/tds-orca",
   "homepage": "https://github.com/grblank/tds-orca#readme",

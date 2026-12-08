@@ -1,0 +1,18 @@
+# Este repositório aceita issues, não pull requests (ver CONTRIBUTING.md).
+# Fecha PRs de quem não é o dono, com um recado. Não baixa nem roda o código do PR.
+name: Fechar pull requests
+on:
+  pull_request_target:
+    types: [opened, reopened]
+permissions:
+  pull-requests: write
+jobs:
+  fechar:
+    if: github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR" --comment "Obrigado! Este repositório não aceita pull requests: as mudanças são feitas pelo mantenedor. Abra uma issue descrevendo o problema ou a ideia (pode linkar este PR como referência): https://github.com/${{ github.repository }}/issues/new/choose"

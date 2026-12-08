@@ -1,0 +1,56 @@
+name: Problema
+description: Algo não funciona como deveria.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar. **Issues são públicas**: não cole senha, token, endereço ou IP de servidor, nome de
+        cliente nem trecho de fonte que não possa ser público. Troque por algo genérico (ex.: `servidor-homolog`).
+  - type: textarea
+    id: o-que
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu. Prints ajudam.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abri MATA010.prw no editor TDS (cp1252)
+        2. Ctrl+F9
+        3. ...
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde
+      multiple: true
+      options:
+        - Editor TDS (cp1252)
+        - Painel › Servidores
+        - Painel › Fontes / compilação
+        - Painel › Pacotes
+        - Painel › RPO
+        - Painel › Monitor
+        - Painel › Agentes / MCP
+        - CLI tdso
+        - Instalação / atualização
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões
+      description: "Plugin (`orca plugin list`), motor (`tdso --version`), ORCA e sistema."
+      placeholder: "plugin 0.1.1, tdso 0.1.0, ORCA 1.4.299, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Saída do `tdso doctor` (opcional)
+      description: Revise antes de colar e troque endereços e nomes de servidor.
+      render: text

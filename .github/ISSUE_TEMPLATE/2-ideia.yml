@@ -1,0 +1,22 @@
+name: Ideia ou pedido
+description: Algo que o TDS-VSCode faz e falta aqui, ou uma melhoria.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que você quer fazer
+      description: "Conte a situação, não só a solução. Exemplo: aplico 10 pacotes por semana e preciso..."
+    validations:
+      required: true
+  - type: textarea
+    id: hoje
+    attributes:
+      label: Como faz hoje
+      description: No TDS-VSCode, no terminal ou de outro jeito.
+  - type: checkboxes
+    id: agentes
+    attributes:
+      label: Agentes de IA
+      options:
+        - label: Isto também deveria estar disponível para agentes (MCP)

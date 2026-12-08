@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/grblank/tds-orca/security/advisories/new
+    about: Não abra issue pública para falha de segurança. Use o relato privado.

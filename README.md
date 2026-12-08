@@ -250,6 +250,13 @@ mesmo esquema em `dev/editor-preview.html` com `dev/mock-editor.js`. `node scrip
 
 Publicar uma versão nova: [docs/PUBLICAR.md](docs/PUBLICAR.md).
 
+## Suporte
+
+- **Problema ou ideia:** [abra uma issue](https://github.com/grblank/tds-orca/issues/new/choose). Issues são públicas:
+  não cole senha, token, endereço de servidor nem nome de cliente.
+- **Falha de segurança:** [relato privado](https://github.com/grblank/tds-orca/security/advisories/new), nunca issue.
+- **Pull requests não são aceitos**: são fechados automaticamente. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licença
 
 [Apache-2.0](LICENSE). Créditos de terceiros em [NOTICE](NOTICE). TOTVS, Protheus, AdvPL e TLPP são marcas da TOTVS S.A.
